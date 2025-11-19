@@ -1,0 +1,732 @@
+{
+  "version": "1.0",
+  "game_time": 900.0,
+  "last_raid_time": 0.0,
+  "last_save_time": 300.0,
+  "raids_enabled": true,
+  "raid_queue": [],
+  "raid_counter": 0,
+  "drones": [
+    {
+      "id": "starter_0",
+      "name": "Drone_1",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 300127,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_1",
+      "name": "Drone_2",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 625341,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_2",
+      "name": "Drone_3",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 27412,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_3",
+      "name": "Drone_4",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 929364,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_4",
+      "name": "Drone_5",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 248106,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_5",
+      "name": "Drone_6",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 897041,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_6",
+      "name": "Drone_7",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 150231,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_7",
+      "name": "Drone_8",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 26435,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_8",
+      "name": "Drone_9",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 40846,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    },
+    {
+      "id": "starter_9",
+      "name": "Drone_10",
+      "rarity": null,
+      "stats": {
+        "STR": 1,
+        "DEX": 1,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 1,
+        "CHA": 1
+      },
+      "hp": 80,
+      "max_hp": 80,
+      "current_job": null,
+      "job_experience": 0,
+      "is_alive": true,
+      "is_wild": false,
+      "injury_debuff": 0,
+      "can_rename": true,
+      "can_train": true,
+      "hunger": 100.0,
+      "happiness": 100.0,
+      "personality_seed": 462677,
+      "equipment": {
+        "head": {
+          "name": "Basic Head (small)",
+          "limb_type": "head",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 30,
+          "max_hp": 30,
+          "value": 10,
+          "stats": {
+            "hp": 30,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "torso": {
+          "name": "Basic Torso (small)",
+          "limb_type": "torso",
+          "tier": "basic",
+          "size": "small",
+          "current_hp": 50,
+          "max_hp": 50,
+          "value": 10,
+          "stats": {
+            "hp": 50,
+            "str_bonus": 0,
+            "dex_bonus": 0,
+            "con_bonus": 0,
+            "int_bonus": 0,
+            "wis_bonus": 0,
+            "cha_bonus": 0
+          }
+        },
+        "arms": null,
+        "legs": null
+      },
+      "inventory": {},
+      "inventory_mode": "WAIT"
+    }
+  ],
+  "resources": {
+    "cycles": 2932.46875
+  },
+  "resource_storage": {
+    "cycles": 2932.46875,
+    "bitcoins": 50.0,
+    "silicon": 100.0,
+    "cycle_cap": 3000.0
+  },
+  "buildings": {
+    "farm": 0,
+    "mine": 0,
+    "sawmill": 0,
+    "warehouse": 0,
+    "smelter": 0,
+    "lab": 0,
+    "training_ground": 0,
+    "hospital": 0,
+    "road": 0
+  },
+  "research": {
+    "researched_tech_ids": [],
+    "active_research": null
+  },
+  "job_xp": {
+    "job_xp": {
+      "gathering": 0,
+      "crafting": 0,
+      "research": 0,
+      "smith": 0,
+      "doctor": 0,
+      "builder": 0
+    },
+    "job_levels": {
+      "gathering": 1,
+      "crafting": 1,
+      "research": 1,
+      "smith": 1,
+      "doctor": 1,
+      "builder": 1
+    }
+  },
+  "crafting": {
+    "queue": [],
+    "completed": [],
+    "drop_cycle": {
+      "medium": 0,
+      "large": 0
+    }
+  },
+  "crafted_inventory": []
+}

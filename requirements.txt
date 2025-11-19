@@ -1,0 +1,29 @@
+# Simulacra Rancher - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0  # Code coverage reports
+pytest-mock>=3.0.0  # Mocking for tests
+
+# Code Quality
+black>=23.0.0  # Code formatter
+flake8>=6.0.0  # Linter
+mypy>=1.0.0  # Type checking
+
+# Development Tools
+ipython>=8.0.0  # Better REPL for debugging
+ipdb>=0.13.0  # Enhanced debugger
+
+# Game Development
+pygame>=2.5.0  # Graphics and UI
+pygame-gui>=0.6.0  # GUI template library
+# numpy>=1.24.0  # Numerical computations (if needed)
+
+# Utilities
+tqdm>=4.65.0  # Progress bars for long simulations
+python-dotenv>=1.0.0  # Environment variables (if needed)
+
+# Web Server
+flask>=3.0.0  # Web framework
+flask-cors>=4.0.0  # CORS support for API

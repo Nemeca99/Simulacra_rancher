@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Simulacra Rancher</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <script>
+        // Force cache refresh on load
+        (function() {
+            const timestamp = new Date().getTime();
+            const params = new URLSearchParams(window.location.search);
+            if (!params.has('v')) {
+                params.set('v', timestamp);
+                window.history.replaceState({}, '', window.location.pathname + '?' + params.toString());
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading Simulacra Rancher...</div>
+            <div class="loading-subtext" id="loadingSubtext">Initializing game state...</div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- Main Content: Split 70/30 -->
+        <div class="main-content">
+            <!-- Left Side (70%): Content Panels -->
+            <div class="left-panel" id="leftPanel">
+                <!-- Overview View -->
+                <div class="view-panel active" id="overviewView">
+                    <div class="view-header">
+                        <h2>Ranch Overview</h2>
+                    </div>
+                    
+                    <!-- Resources & Clock -->
+                    <div class="overview-resources">
+                        <div class="clock-display" id="clockDisplay" data-tooltip="Game time and pulse phase">
+                            <div class="clock-spinner">
+                                <div class="clock-hand hour-hand"></div>
+                                <div class="clock-hand minute-hand"></div>
+                            </div>
+                            <div class="clock-text">
+                                <span class="clock-time" id="clockTime">00:00</span>
+                                <span class="clock-phase" id="clockPhase">Phase 0</span>
+                            </div>
+                        </div>
+                        <div class="resource-grid">
+                            <div class="resource cycles">
+                                <span class="label">Cycles:</span>
+                                <span class="value" id="cycles">0/0</span>
+                            </div>
+                            <div class="resource bitcoins">
+                                <span class="label">Bitcoins:</span>
+                                <span class="value" id="bitcoins">0</span>
+                            </div>
+                            <div class="resource silicon">
+                                <span class="label">Silicon:</span>
+                                <span class="value" id="silicon">0</span>
+                            </div>
+                            <div class="resource drones">
+                                <span class="label">Drones:</span>
+                                <span class="value" id="drones">0/0</span>
+                            </div>
+                            <div class="resource supply">
+                                <span class="label">Supply:</span>
+                                <span class="value" id="supply">0/20</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="category">
+                        <h3 class="category-title">Actions</h3>
+                        <div class="button-group">
+                            <button class="action-btn" id="hatchBtn" data-tooltip="Open a loot box (Cost: 100 cycles, 1 box required)">
+                                <span class="btn-text">Hatch Loot Box</span>
+                                <span class="btn-cost" id="hatchCost">Cost: 100 cycles | <span id="lootBoxPoolDisplay">Pool: 0</span></span>
+                            </button>
+                            <button class="action-btn" id="saveBtn" data-tooltip="Save your current game progress">
+                                <span class="btn-text">Save Game</span>
+                            </button>
+                            <button class="action-btn" id="assignJobsBtn" data-tooltip="Assign drones to jobs using sliders">
+                                <span class="btn-text">Assign Jobs</span>
+                            </button>
+                            <button class="action-btn" id="autoAssignBtn" data-tooltip="Automatically assign all drones to optimal jobs based on stats and needs">
+                                <span class="btn-text">Auto Assign</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ranch Stats -->
+                    <div class="category">
+                        <h3 class="category-title">Ranch Statistics</h3>
+                        <div class="overview-stats" id="overviewStats">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drones View -->
+                <div class="view-panel" id="dronesView">
+                    <div class="view-header">
+                        <h2>Drones</h2>
+                        <div class="view-stats">
+                            <span id="dronesViewStats">0 alive / 0 total</span>
+                        </div>
+                    </div>
+                    <div class="view-actions">
+                        <button class="action-btn-small" id="trainDronesBtn" data-tooltip="Assign drones to training">
+                            <span class="btn-text">Train Drones</span>
+                        </button>
+                        <button class="action-btn-small" id="assembleHardwareBtn" data-tooltip="Assemble Hardware">
+                            <span class="btn-text">Hardware</span>
+                        </button>
+                    </div>
+                    <div class="drones-table-container">
+                        <table class="stats-table" id="dronesTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Rarity</th>
+                                    <th>Job</th>
+                                    <th>HP</th>
+                                    <th>STR</th>
+                                    <th>DEX</th>
+                                    <th>CON</th>
+                                    <th>INT</th>
+                                    <th>WIS</th>
+                                    <th>CHA</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dronesTableBody">
+                                <tr>
+                                    <td colspan="11" class="empty-state">No drones yet. Hatch a loot box to get started!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Buildings View -->
+                <div class="view-panel" id="buildingsView">
+                    <div class="view-header">
+                        <h2>Buildings</h2>
+                        <div class="view-stats">
+                            <span id="buildingsViewStats">0 total</span>
+                        </div>
+                    </div>
+                    <div class="buildings-view-content">
+                        <div class="buildings-category">
+                            <h3 class="category-title">Basic Buildings</h3>
+                            <div class="buildings-grid" id="buildingsGridBasic">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="buildings-category">
+                            <h3 class="category-title">Advanced Buildings</h3>
+                            <div class="buildings-grid" id="buildingsGridAdvanced">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="buildings-category">
+                            <h3 class="category-title">Expert Buildings</h3>
+                            <div class="buildings-grid" id="buildingsGridExpert">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Uniques View -->
+                <div class="view-panel" id="uniquesView">
+                    <div class="view-header">
+                        <h2>Unique Drones</h2>
+                        <div class="view-stats">
+                            <span id="uniquesViewStats">0 unique / 0 memorialized</span>
+                        </div>
+                    </div>
+                    <div class="uniques-content">
+                        <!-- Unique Slots -->
+                        <div class="unique-slots-section">
+                            <h3 class="section-title">Unique Slots</h3>
+                            <div class="unique-slots-grid" id="uniqueSlotsGrid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Active Uniques -->
+                        <div class="unique-list-section">
+                            <h3 class="section-title">Active Unique Drones</h3>
+                            <div class="unique-list" id="activeUniquesList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Memorialized Uniques -->
+                        <div class="memorialized-section">
+                            <h3 class="section-title">Memorialized</h3>
+                            <div class="memorialized-list" id="memorializedList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crafting View -->
+                <div class="view-panel" id="craftingView">
+                    <div class="view-header">
+                        <h2>Crafting</h2>
+                        <div class="view-stats">
+                            <span id="craftingViewStats">0 smiths / Queue: 0/0</span>
+                        </div>
+                    </div>
+                    <div class="crafting-content">
+                        <!-- Active Queue -->
+                        <div class="crafting-section">
+                            <h3 class="section-title">Active Queue</h3>
+                            <div class="crafting-queue" id="craftingQueue">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Recipes -->
+                        <div class="crafting-section">
+                            <h3 class="section-title">Recipes</h3>
+                            <div class="recipes-grid" id="recipesGrid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Completed Items -->
+                        <div class="crafting-section">
+                            <h3 class="section-title">Completed Items</h3>
+                            <div class="completed-items" id="completedItems">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capture View -->
+                <div class="view-panel" id="captureView">
+                    <div class="view-header">
+                        <h2>Capture System</h2>
+                        <div class="view-stats">
+                            <span id="captureViewStats">0 limbs collected</span>
+                        </div>
+                    </div>
+                    <div class="capture-content">
+                        <!-- Capture Status -->
+                        <div class="capture-section">
+                            <h3 class="section-title">Capture Status</h3>
+                            <div class="capture-status-cards">
+                                <div class="capture-status-card" id="mediumCaptureCard">
+                                    <div class="capture-status-header">
+                                        <span class="capture-status-name">Medium Drone</span>
+                                        <span class="capture-status-badge" id="mediumCaptureBadge">Cannot Capture</span>
+                                    </div>
+                                    <div class="capture-status-requirements" id="mediumRequirements">
+                                        <!-- Populated by JavaScript -->
+                                    </div>
+                                    <button class="btn-primary" id="assembleMediumBtn" disabled>Assemble Medium Drone</button>
+                                </div>
+                                <div class="capture-status-card" id="largeCaptureCard">
+                                    <div class="capture-status-header">
+                                        <span class="capture-status-name">Large Drone</span>
+                                        <span class="capture-status-badge" id="largeCaptureBadge">Cannot Capture</span>
+                                    </div>
+                                    <div class="capture-status-requirements" id="largeRequirements">
+                                        <!-- Populated by JavaScript -->
+                                    </div>
+                                    <button class="btn-primary" id="assembleLargeBtn" disabled>Assemble Large Drone</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Limb Inventory -->
+                        <div class="capture-section">
+                            <h3 class="section-title">Limb Inventory</h3>
+                            <div class="limb-inventory-grid" id="limbInventoryGrid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div class="view-panel" id="settingsView">
+                    <div class="view-header">
+                        <h2>Settings</h2>
+                    </div>
+                    <div class="settings-content">
+                        <!-- Game Settings -->
+                        <div class="settings-section">
+                            <h3 class="section-title">Game Settings</h3>
+                            <div class="settings-card">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <span class="setting-label">Raids Enabled</span>
+                                        <span class="setting-description">Enable or disable automatic raids</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="raidsEnabledToggle">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <span class="setting-label">Auto-Save</span>
+                                        <span class="setting-description">Automatically save game every 60 seconds</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="autoSaveToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Loot Box Pool -->
+                        <div class="settings-section">
+                            <h3 class="section-title">Loot Box Pool</h3>
+                            <div class="settings-card">
+                                <div class="setting-item">
+                                    <span class="setting-label">Available Boxes:</span>
+                                    <span class="setting-value" id="lootBoxPoolCount">0</span>
+                                </div>
+                                <div class="setting-item">
+                                    <span class="setting-label">Next Box In:</span>
+                                    <span class="setting-value" id="lootBoxTimer">0:00</span>
+                                </div>
+                                <div class="setting-item">
+                                    <span class="setting-label">Total Cycles Sunk:</span>
+                                    <span class="setting-value" id="totalCyclesSunk">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Game Info -->
+                        <div class="settings-section">
+                            <h3 class="section-title">Game Information</h3>
+                            <div class="settings-card">
+                                <div class="setting-item">
+                                    <span class="setting-label">Game Version:</span>
+                                    <span class="setting-value">v2.0.0</span>
+                                </div>
+                                <div class="setting-item">
+                                    <span class="setting-label">Time Played:</span>
+                                    <span class="setting-value" id="settingsTimePlayed">0:00</span>
+                                </div>
+                                <div class="setting-item">
+                                    <span class="setting-label">Total Drones Created:</span>
+                                    <span class="setting-value" id="settingsTotalDrones">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status View -->
+                <div class="view-panel" id="statusView">
+                    <div class="view-header">
+                        <h2>Game Status</h2>
+                    </div>
+                    <div class="status-content">
+                        <!-- Combat Status -->
+                        <div class="status-section">
+                            <h3 class="section-title">Combat</h3>
+                            <div class="status-card" id="combatStatusCard">
+                                <div class="status-item">
+                                    <span class="status-label">Status:</span>
+                                    <span class="status-value" id="combatStatus">No active combat</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Raids Queued:</span>
+                                    <span class="status-value" id="raidsQueued">0</span>
+                                </div>
+                                <div class="status-actions" id="combatActions" style="display: none;">
+                                    <button class="btn-small" id="pauseCombatBtn">Pause</button>
+                                    <button class="btn-small" id="resumeCombatBtn">Resume</button>
+                                </div>
+                                <!-- Physical Combat Details -->
+                                <div id="physicalCombatDetails" style="display: none; margin-top: var(--spacing-md);">
+                                    <h4 class="section-subtitle">Physical Combat System</h4>
+                                    <div id="physicalCombatStats">
+                                        <!-- Populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pulse Status -->
+                        <div class="status-section">
+                            <h3 class="section-title">Pulse System</h3>
+                            <div class="status-card">
+                                <div class="status-item">
+                                    <span class="status-label">Phase:</span>
+                                    <span class="status-value" id="pulsePhase">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Year:</span>
+                                    <span class="status-value" id="pulseYear">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Progress:</span>
+                                    <span class="status-value" id="pulseProgress">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Gathering Multiplier:</span>
+                                    <span class="status-value" id="pulseGatheringMult">1.0x</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Graveyard Status -->
+                        <div class="status-section">
+                            <h3 class="section-title">Graveyard</h3>
+                            <div class="status-card" id="graveyardStatusCard">
+                                <div class="status-item">
+                                    <span class="status-label">Dead Drones:</span>
+                                    <span class="status-value" id="graveyardDeadCount">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Harvestable:</span>
+                                    <span class="status-value" id="graveyardHarvestable">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Total Value:</span>
+                                    <span class="status-value" id="graveyardValue">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Potential Cycles:</span>
+                                    <span class="status-value" id="graveyardPotentialCycles">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Potential Bitcoins:</span>
+                                    <span class="status-value" id="graveyardPotentialBitcoins">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Potential Silicon:</span>
+                                    <span class="status-value" id="graveyardPotentialSilicon">0</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Dead Drones List -->
+                            <div class="graveyard-drones-section">
+                                <h4 class="section-subtitle">Dead Drones</h4>
+                                <div class="graveyard-drones-list" id="graveyardDronesList">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Equipment Maintenance -->
+                        <div class="status-section">
+                            <h3 class="section-title">Equipment Maintenance</h3>
+                            <div class="status-card" id="equipmentMaintenanceCard">
+                                <div class="status-item">
+                                    <span class="status-label">Total Equipment Value:</span>
+                                    <span class="status-value" id="equipmentTotalValue">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Maintenance (per minute):</span>
+                                    <span class="status-value" id="equipmentMaintenancePerMin">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Maintenance (per hour):</span>
+                                    <span class="status-value" id="equipmentMaintenancePerHour">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Maintenance (per day):</span>
+                                    <span class="status-value" id="equipmentMaintenancePerDay">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Pulse Multiplier:</span>
+                                    <span class="status-value" id="equipmentPulseMult">1.0x</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Can Afford:</span>
+                                    <span class="status-value" id="equipmentCanAfford" class="status-ok">Yes</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Per-Drone Maintenance -->
+                            <div class="equipment-drones-section">
+                                <h4 class="section-subtitle">Per-Drone Maintenance</h4>
+                                <div class="equipment-drones-list" id="equipmentDronesList">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Training Status -->
+                        <div class="status-section">
+                            <h3 class="section-title">Active Training</h3>
+                            <div class="status-card" id="trainingStatusCard">
+                                <div class="status-item">
+                                    <span class="status-label">Active Sessions:</span>
+                                    <span class="status-value" id="trainingSessionsCount">0</span>
+                                </div>
+                                <div id="trainingSessionsList"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Weaver System Status -->
+                        <div class="status-section">
+                            <h3 class="section-title">Weaver System</h3>
+                            <div class="status-card" id="weaverStatusCard">
+                                <div class="status-item">
+                                    <span class="status-label">Weavers:</span>
+                                    <span class="status-value" id="weaverCount">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Weaver Efficiency:</span>
+                                    <span class="status-value" id="weaverEfficiency">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Cycle Efficiency:</span>
+                                    <span class="status-value" id="weaverCycleEfficiency">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">System Efficiency:</span>
+                                    <span class="status-value" id="weaverSystemEfficiency">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Active Enchantments:</span>
+                                    <span class="status-value" id="weaverActiveEnchantments">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Maintained:</span>
+                                    <span class="status-value" id="weaverMaintained">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Fading:</span>
+                                    <span class="status-value" id="weaverFading">0</span>
+                                </div>
+                                <div id="weaverEnchantmentsList" style="margin-top: var(--spacing-md);"></div>
+                                <div id="weaverSpecializationsList" style="margin-top: var(--spacing-md);"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alchemist System Status -->
+                        <div class="status-section">
+                            <h3 class="section-title">Alchemist System</h3>
+                            <div class="status-card" id="alchemistStatusCard">
+                                <div class="status-item">
+                                    <span class="status-label">Alchemists:</span>
+                                    <span class="status-value" id="alchemistCount">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Alchemist Efficiency:</span>
+                                    <span class="status-value" id="alchemistEfficiency">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Cycle Efficiency:</span>
+                                    <span class="status-value" id="alchemistCycleEfficiency">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">System Efficiency:</span>
+                                    <span class="status-value" id="alchemistSystemEfficiency">0%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Active Overclocks:</span>
+                                    <span class="status-value" id="alchemistActiveOverclocks">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Maintained:</span>
+                                    <span class="status-value" id="alchemistMaintained">0</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Fading:</span>
+                                    <span class="status-value" id="alchemistFading">0</span>
+                                </div>
+                                <div id="alchemistOverclocksList" style="margin-top: var(--spacing-md);"></div>
+                                <div id="alchemistSpecializationsList" style="margin-top: var(--spacing-md);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research View -->
+                <div class="view-panel" id="researchView">
+                    <div class="view-header">
+                        <h2>Research</h2>
+                        <div class="view-stats">
+                            <span id="researchViewStats">0/19 completed</span>
+                        </div>
+                    </div>
+                    <div class="research-content">
+                        <!-- Phase B: Research Efficiency Status -->
+                        <div class="research-efficiency-panel" id="researchEfficiencyPanel" style="display: none;">
+                            <div class="status-card">
+                                <h3 class="section-title">Research Efficiency</h3>
+                                <div class="status-info">
+                                    <div>Level: <span id="researchEfficiencyLevel">0</span></div>
+                                    <div>Max Research Slots: <span id="maxResearchSlots">1</span></div>
+                                    <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">
+                                        Research Efficiency unlocks additional research slots. Each level requires 7 days and "one of everything" as sacrifice.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Active Research Panel -->
+                        <div class="active-research-panel" id="activeResearchPanel" style="display: none;">
+                            <h3 class="section-title">Active Research</h3>
+                            <div class="active-research-card" id="activeResearchCard">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Phase C: Salvage Panel -->
+                        <div class="salvage-panel" id="salvagePanel" style="display: none;">
+                            <h3 class="section-title">Manual Salvage</h3>
+                            <div class="salvage-status-card" id="salvageStatusCard">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Tech Tree -->
+                        <div class="tech-tree-container">
+                            <div class="tech-category" id="techCategoryBaseStats">
+                                <h3 class="category-title">Base Stats (Prestige)</h3>
+                                <div class="tech-grid" id="techGridBaseStats"></div>
+                            </div>
+                            <div class="tech-category" id="techCategoryGathering">
+                                <h3 class="category-title">Gathering</h3>
+                                <div class="tech-grid" id="techGridGathering"></div>
+                            </div>
+                            <div class="tech-category" id="techCategoryCombat">
+                                <h3 class="category-title">Combat</h3>
+                                <div class="tech-grid" id="techGridCombat"></div>
+                            </div>
+                            <div class="tech-category" id="techCategoryBreeding">
+                                <h3 class="category-title">Breeding</h3>
+                                <div class="tech-grid" id="techGridBreeding"></div>
+                            </div>
+                            <div class="tech-category" id="techCategoryBuildings">
+                                <h3 class="category-title">Buildings</h3>
+                                <div class="tech-grid" id="techGridBuildings"></div>
+                            </div>
+                            <div class="tech-category" id="techCategoryAutomation">
+                                <h3 class="category-title">Automation</h3>
+                                <div class="tech-grid" id="techGridAutomation"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side (30%): Event Log -->
+            <div class="right-panel">
+                <div class="log-header">
+                    <h3>Event Log</h3>
+                </div>
+                <div class="log-content" id="eventLog">
+                    <div class="log-entry">No events yet...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-btn active" data-view="overview">Overview</button>
+            <button class="nav-btn" data-view="drones">Drones</button>
+            <button class="nav-btn" data-view="buildings">Buildings</button>
+            <button class="nav-btn" data-view="research">Research</button>
+            <button class="nav-btn" data-view="status">Status</button>
+            <button class="nav-btn" data-view="uniques">Uniques</button>
+            <button class="nav-btn" data-view="crafting">Crafting</button>
+            <button class="nav-btn" data-view="capture">Capture</button>
+            <button class="nav-btn" data-view="settings">Settings</button>
+        </div>
+
+        <!-- Status Message -->
+        <div class="status-message" id="statusMessage"></div>
+
+        <!-- Job Assignment Modal (hidden by default) -->
+        <div class="modal-overlay" id="jobModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Assign Jobs</h3>
+                    <button class="modal-close" id="jobModalClose">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="job-slider-group">
+                        <label for="jobGathererCycles">Cycle Gatherers:</label>
+                        <div class="slider-container">
+                            <input type="range" id="jobGathererCycles" min="0" max="10" value="0" class="number-slider">
+                            <span class="slider-value" id="jobGathererCyclesValue">0</span>
+                        </div>
+                    </div>
+                    <div class="job-slider-group">
+                        <label for="jobGathererBitcoins">Bitcoin Gatherers:</label>
+                        <div class="slider-container">
+                            <input type="range" id="jobGathererBitcoins" min="0" max="10" value="0" class="number-slider">
+                            <span class="slider-value" id="jobGathererBitcoinsValue">0</span>
+                        </div>
+                    </div>
+                    <div class="job-slider-group">
+                        <label for="jobGathererSilicon">Silicon Gatherers:</label>
+                        <div class="slider-container">
+                            <input type="range" id="jobGathererSilicon" min="0" max="10" value="0" class="number-slider">
+                            <span class="slider-value" id="jobGathererSiliconValue">0</span>
+                        </div>
+                    </div>
+                    <div class="job-slider-group">
+                        <label for="jobDefenders">Defenders:</label>
+                        <div class="slider-container">
+                            <input type="range" id="jobDefenders" min="0" max="10" value="0" class="number-slider">
+                            <span class="slider-value" id="jobDefendersValue">0</span>
+                        </div>
+                    </div>
+                    <div class="job-slider-group">
+                        <label for="jobResearchers">Researchers:</label>
+                        <div class="slider-container">
+                            <input type="range" id="jobResearchers" min="0" max="10" value="0" class="number-slider">
+                            <span class="slider-value" id="jobResearchersValue">0</span>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="jobModalSave">Save Assignments</button>
+                        <button class="btn-secondary" id="jobModalCancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drone Details Modal -->
+    <div class="modal-overlay" id="droneDetailsModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="droneDetailsName">Drone Details</h3>
+                <button class="modal-close" id="droneDetailsClose">&times;</button>
+            </div>
+            <div class="modal-body" id="droneDetailsBody">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Modal -->
+    <div class="modal-overlay" id="trainingModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Software Upgrade</h3>
+                <button class="modal-close" id="trainingModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="training-form">
+                    <div class="form-group">
+                        <label>Select Drone:</label>
+                        <select id="trainingDroneSelect" class="form-select">
+                            <option value="">-- Select Drone --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stats to Train:</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="STR"> STR</label>
+                            <label><input type="checkbox" value="DEX"> DEX</label>
+                            <label><input type="checkbox" value="CON"> CON</label>
+                            <label><input type="checkbox" value="INT"> INT</label>
+                            <label><input type="checkbox" value="WIS"> WIS</label>
+                            <label><input type="checkbox" value="CHA"> CHA</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Hours:</label>
+                        <input type="number" id="trainingHours" min="1" max="24" value="1" class="form-input">
+                    </div>
+                    <div class="training-preview" id="trainingPreview"></div>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="trainingModalStart">Start Training</button>
+                        <button class="btn-secondary" id="trainingModalCancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rename Drone Modal -->
+    <div class="modal-overlay" id="renameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Rename Drone</h3>
+                <button class="modal-close" id="renameModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>New Name:</label>
+                    <input type="text" id="renameInput" class="form-input" placeholder="Enter new name" maxlength="50">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-primary" id="renameModalSave">Rename</button>
+                    <button class="btn-secondary" id="renameModalCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breeding Modal -->
+    <div class="modal-overlay" id="breedingModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Breed Drones</h3>
+                <button class="modal-close" id="breedingModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="breeding-form">
+                    <div class="form-group">
+                        <label>Small Drone (will be consumed):</label>
+                        <select id="breedingSmallSelect" class="form-select">
+                            <option value="">-- Select Small Drone --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Template Drone (Medium/Large):</label>
+                        <select id="breedingTemplateSelect" class="form-select">
+                            <option value="">-- Select Template --</option>
+                        </select>
+                    </div>
+                    <div class="breeding-preview" id="breedingPreview"></div>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="breedingModalBreed">Breed</button>
+                        <button class="btn-secondary" id="breedingModalCancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unique Slot Assignment Modal -->
+    <div class="modal-overlay" id="uniqueSlotModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="uniqueSlotModalTitle">Assign Unique to Slot</h3>
+                <button class="modal-close" id="uniqueSlotModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Select Unique Drone:</label>
+                    <select id="uniqueSlotDroneSelect" class="form-select">
+                        <option value="">-- Select Unique Drone --</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-primary" id="uniqueSlotModalAssign">Assign</button>
+                    <button class="btn-secondary" id="uniqueSlotModalCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unique Death Choice Modal -->
+    <div class="modal-overlay" id="uniqueDeathModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Unique Drone Death</h3>
+            </div>
+            <div class="modal-body">
+                <div class="unique-death-content">
+                    <div id="uniqueDeathMessage" class="unique-death-message"></div>
+                    <div class="unique-death-choices">
+                        <div class="choice-card">
+                            <h4 class="choice-title">Recycle</h4>
+                            <p class="choice-description">Recycle this Unique drone for 10x its value in cycles.</p>
+                            <div class="choice-reward" id="uniqueDeathRecycleReward">Reward: 0 cycles</div>
+                            <button class="btn-primary btn-large" id="uniqueDeathRecycle">Recycle</button>
+                        </div>
+                        <div class="choice-card">
+                            <h4 class="choice-title">Memorialize</h4>
+                            <p class="choice-description">Preserve this Unique drone's memory forever. No reward, but they will be remembered.</p>
+                            <button class="btn-secondary btn-large" id="uniqueDeathMemorialize">Memorialize</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=8"></script>
+</body>
+</html>
+
